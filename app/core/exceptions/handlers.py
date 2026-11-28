@@ -7,7 +7,7 @@ from app.core.exceptions.errors import ConflictError, LLMUnavailableError, NotFo
 
 
 def register_exception_handlers(app: FastAPI)-> None:
-    @app.exception_handler(exc_class_or_status_code=404)
+    @app.exception_handler(exc_class_or_status_code=NotFoundError)
     async def not_found(_:Request, exc: NotFoundError)->JSONResponse:
         return JSONResponse(
             status_code=exc.status_code,
