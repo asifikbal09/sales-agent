@@ -1,19 +1,16 @@
-from fastapi import FastAPI, Depends
+from fastapi import Depends, FastAPI
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.api.v1.router import api_router
 from app.core.config import Settings, get_settings
 from app.core.exceptions.handlers import register_exception_handlers
-from app.db.session import SessionDep, get_session
-from app.api.v1.router import api_router
-
-
-
+from app.db.session import SessionDep
 
 app = FastAPI(title=get_settings().APP_NAME, debug=get_settings().DEBUG)
 register_exception_handlers(app)
 app.include_router(router=api_router)
 
-@app.get("/health")
+@app.get("/health", tags=["health"])
 async def health(settings: Settings = Depends(get_settings))-> dict[str, str]:
     return {
         "status": "ok",
@@ -21,7 +18,7 @@ async def health(settings: Settings = Depends(get_settings))-> dict[str, str]:
     }
 
 
-@app.get("/health/db")
+@app.get("/health/db", tags=["health"])
 async def health_db(session: SessionDep) -> dict[str, str]:
     result = await session.execute(
         text(text="SELECT version();")

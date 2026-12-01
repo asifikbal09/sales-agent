@@ -3,7 +3,8 @@ from fastapi import APIRouter
 
 from app.integrations.llm.base import ChatMessage
 from app.integrations.llm.dependencies import LLMDep
-from app.modules.chat.schemas import ChatRequest, ChatResponse
+from app.modules.chat.pormpts import SYSTEM_PROMPT
+from app.modules.chat.schemas import ChatRequest, ChatResponse, ConversationRequest
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
@@ -22,4 +23,17 @@ async def user_call(data: ChatRequest, llm:LLMDep)-> ChatResponse:
         ChatMessage(role="user", content=data.content)
     ]
     reply = await llm.chat(system="", messages=message)
+    return ChatResponse(reply=reply)
+
+@router.post("/system", response_model=ChatResponse)
+async def system_call(data: ChatRequest, llm: LLMDep) -> ChatResponse:
+    messages = [ChatMessage(role="user", content=data.content)]
+    reply = await llm.chat(system=SYSTEM_PROMPT, messages=messages)
+    return ChatResponse(reply=reply)
+
+
+@router.post("/turns", response_model=ChatResponse)
+async def turns_call(data: ConversationRequest, llm: LLMDep) -> ChatResponse:
+    messages = [*data.history, ChatMessage(role="user", content=data.content)]
+    reply = await llm.chat(system=SYSTEM_PROMPT, messages=messages)
     return ChatResponse(reply=reply)
