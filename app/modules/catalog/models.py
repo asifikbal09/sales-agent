@@ -15,7 +15,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base, TimestampMixin
+from app.db.base import Base, TimeStampMixin
 
 
 class Category(str, enum.Enum):
@@ -27,7 +27,7 @@ class Category(str, enum.Enum):
     ACCESSORY = "accessory"
 
 
-class Product(Base, TimestampMixin):
+class Product(Base, TimeStampMixin):
     __tablename__ = "products"
     __table_args__ = (
         CheckConstraint(sqltext="price > 0", name="price_positive"),

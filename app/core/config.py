@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: SecretStr = SecretStr(secret_value="your_gemini_api_key_here")
     GEMINI_MODEL: str = "gemini-3.5-flash-lite"
 
-    EMBEDDER_URL: str = "http://127.0.0.1:8090"
+    EMBEDDINGS_URL: str = "http://127.0.0.1:8090"
     
     @property
     def DATABASE_URL(self) -> URL:

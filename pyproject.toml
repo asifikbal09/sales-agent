@@ -9,6 +9,7 @@ dependencies = [
     "asyncpg>=0.32.0",
     "fastapi[standard]>=0.162.2",
     "google-genai>=3.6.1",
+    "pgvector>=0.5.1",
     "pydantic-settings>=2.16.2",
     "sqlalchemy[asyncio]>=2.1.8",
 ]
